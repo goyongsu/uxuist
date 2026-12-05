@@ -1,0 +1,11 @@
+.DS_Store
+/Build/
+/.build/
+*.app
+*.ipa
+*.dmg
+*.xcuserstate
+xcuserdata/
+.env
+.env.*
+*.log
