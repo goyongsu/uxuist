@@ -15,9 +15,25 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 ARCH="$(uname -m)"
 SDK="$(/usr/bin/xcrun --sdk macosx --show-sdk-path)"
 /usr/bin/xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library -O -target "$ARCH-apple-macosx13.0" -sdk "$SDK" "$ROOT"/Sources/AppRestore/*.swift -o "$APP/Contents/MacOS/uxuist"
+# Optional read-only Apple Watch registry helper. Failure does not block iOS builds.
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+if command -v pkg-config >/dev/null && pkg-config --exists libimobiledevice-1.0 libplist-2.0; then
+  if /usr/bin/xcrun --sdk macosx clang -Wall -Wextra -arch "$ARCH" -mmacosx-version-min=13.0 \
+    $(pkg-config --cflags libimobiledevice-1.0 libplist-2.0) "$ROOT/Helpers/watch-probe.c" \
+    $(pkg-config --libs libimobiledevice-1.0 libplist-2.0) -o "$APP/Contents/MacOS/watch-probe"; then
+    /usr/bin/codesign --force --sign - "$APP/Contents/MacOS/watch-probe"
+    echo 'Apple Watch: модуль диагностики собран.'
+  else
+    rm -f "$APP/Contents/MacOS/watch-probe"
+    echo 'Apple Watch: не удалось собрать модуль диагностики; остальные функции доступны.'
+  fi
+else
+  echo 'Apple Watch: для диагностики установи brew install pkg-config libimobiledevice libplist и повтори сборку.'
+fi
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 cp "$ROOT/Resources/Login.command" "$APP/Contents/Resources/Login.command"
+cp "$ROOT/Helpers/watch-install.py" "$APP/Contents/Resources/watch-install.py"
 chmod +x "$APP/Contents/Resources/Login.command"
 /usr/bin/codesign --force --sign - "$APP"
 mkdir -p "$ROOT/Build"

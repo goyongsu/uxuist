@@ -31,8 +31,11 @@ enum Engine {
         throw RestoreError("Не найден \(name). Запусти Setup.command из архива.")
     }
     static func run(_ name: String, _ args: [String]) throws -> CommandResult {
+        try runURL(executable(name), args)
+    }
+    static func runURL(_ executableURL: URL, _ args: [String]) throws -> CommandResult {
         let process = Process()
-        process.executableURL = try executable(name)
+        process.executableURL = executableURL
         process.arguments = args
         var env = ProcessInfo.processInfo.environment
         env["PATH"] = roots.joined(separator: ":") + ":/usr/bin:/bin:/usr/sbin:/sbin"

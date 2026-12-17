@@ -11,7 +11,7 @@ fi
 echo 'Установим ipatool, libimobiledevice и ideviceinstaller через Homebrew.'
 read -r -p 'Продолжить? [y/N] ' answer
 case "$answer" in y|Y|yes|YES|д|Д) ;; *) echo 'Отменено.'; exit 0;; esac
-brew install ipatool libimobiledevice ideviceinstaller
+brew install ipatool libimobiledevice ideviceinstaller pkg-config libplist
 ipatool --version
 if ! ipatool list-purchases --help >/dev/null 2>&1; then
   echo 'Нужна свежая версия ipatool (рекомендуется 2.8.1+): brew upgrade ipatool'
