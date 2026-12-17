@@ -2,7 +2,7 @@
 
 Нативная утилита macOS для собственной библиотеки ранее приобретённых приложений iPhone, iPad и Apple Watch. [English README](README.md).
 
-![Демо uxuist](assets/demo.gif)
+![Демо uxuist](assets/demo-0.2.3.gif)
 
 *Реконструкция интерфейса с тестовыми данными, не запись реальной установки.*
 
