@@ -5,7 +5,7 @@
   <p>Personal iPhone, iPad and Apple Watch app restoration and a local IPA archive for macOS.</p>
   <p><strong>v0.2.3 beta</strong> · macOS 13+ deployment target · Apple Silicon / Intel · SwiftUI</p>
   <p><a href="README.ru.md">Русская инструкция</a> · <a href="docs/guide-ru.md">Руководство</a> · <a href="docs/index.html">Сайт</a> · <a href="RELEASE-GUIDE.ru.md">Публикация релиза</a></p>
-  <img src="assets/demo.gif" width="960" alt="Illustrative walkthrough: restore a full IPA on iPhone, then let the system install its Watch companion">
+  <img src="assets/demo-0.2.3.gif" width="960" alt="Illustrative walkthrough: restore a full IPA on iPhone, then let the system install its Watch companion">
   <p><sub>Illustrative interface reconstruction with fictional data, not a recording of an installation.</sub></p>
 </div>
 
